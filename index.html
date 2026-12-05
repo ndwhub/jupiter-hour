@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jupiter hours: Thursdays</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light dark;
+  --bg:#f5f4fa;--card:#ffffff;--text:#1d1b30;--muted:#5d5a75;--line:#dcd9ea;
+  --accent:#4a3fa3;--ok:#1b7a4a;--okbg:#e3f4ea;--warn:#a4480a;--warnbg:#fdeede;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#14131f;--card:#1e1c2e;--text:#ecebf6;--muted:#a3a0bb;--line:#33304a;
+    --accent:#a79cff;--ok:#6fd69b;--okbg:#17352a;--warn:#ffb070;--warnbg:#3b2615;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14131f;--card:#1e1c2e;--text:#ecebf6;--muted:#a3a0bb;--line:#33304a;
+  --accent:#a79cff;--ok:#6fd69b;--okbg:#17352a;--warn:#ffb070;--warnbg:#3b2615;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 14px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px;font-size:.9rem;color:var(--muted)}
+.bar label{display:flex;gap:8px;align-items:center;color:var(--text);cursor:pointer}
+.bar input{width:18px;height:18px;accent-color:var(--accent)}
+.head{display:none}
+.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:6px}
+.row>.cell{grid-column:1/-1}
+.row>.date{grid-row:1;grid-column:1}
+.row>.jup{grid-row:1;grid-column:2}
+.row.best{border-left:5px solid var(--ok)}
+.cell{display:flex;justify-content:space-between;gap:12px}
+.cell::before{content:attr(data-label);color:var(--muted)}
+.date{font-weight:700;font-size:1.05rem;justify-content:space-between}
+.date::before,.jup::before{content:none}
+.tag{font-size:.8rem;padding:2px 9px;border-radius:99px;border:1px solid var(--line);font-weight:600}
+.tag.rx{color:var(--accent);border-color:var(--accent)}
+.ok{color:var(--ok)}
+.warn{color:var(--warn)}
+.t{font-variant-numeric:tabular-nums;text-align:right}
+.voc{color:var(--muted);font-size:.92rem}
+.voc.hit{color:var(--warn)}
+.note{color:var(--muted);font-size:.85rem;margin-top:18px}
+@media (min-width:720px){
+  main{padding-top:32px}
+  .head,.row{display:grid;grid-template-columns:90px 1.1fr 1.1fr 80px 1.5fr;gap:14px;align-items:center}
+  .head{padding:0 14px 8px;color:var(--muted);font-size:.85rem;font-weight:600}
+  .row{padding:11px 14px;margin-bottom:6px}
+  .cell::before{content:none}
+  .row>.cell,.row>.date,.row>.jup{grid-row:auto;grid-column:auto}
+  .cell{justify-content:flex-start}
+  .t{text-align:left}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Jupiter hours: Thursdays</h1>
+  <p class="sub">Jakarta time (WIB) · Nov 12, 2026 – Mar 25, 2027</p>
+  <div class="bar">
+    <span>✅ clear</span><span>⚠️ void-of-course Moon</span><span>Rx = Jupiter retrograde</span>
+    <label><input type="checkbox" id="only"> Only days clear on both hours</label>
+  </div>
+  <div class="head"><div>Thursday</div><div>Morning (Hr 1)</div><div>Noon (Hr 8)</div><div>Jupiter</div><div>VOC window</div></div>
+  <div id="list"></div>
+  <p class="note">Sunrise is calculated for Jakarta (about ±2 min). Void windows are from Cafe Astrology, converted to WIB. Jupiter is retrograde from Dec 13, 2026 to Apr 12, 2027.</p>
+</main>
+<script>
+var D=[
+["Nov 12","05:26–06:28",1,"12:39–13:41",1,"Direct",""],
+["Nov 19","05:27–06:29",1,"12:41–13:43",1,"Direct",""],
+["Nov 26","05:28–06:30",1,"12:43–13:45",0,"Direct","12:23–17:51, covers Hr 8"],
+["Dec 3","05:29–06:31",1,"12:45–13:47",1,"Direct",""],
+["Dec 10","05:32–06:34",0,"12:48–13:51",1,"Direct","04:06–10:08, covers Hr 1"],
+["Dec 17","05:35–06:38",1,"12:52–13:54",0,"Rx","12:42–21:34, covers Hr 8"],
+["Dec 24","05:38–06:40",1,"12:55–13:57",1,"Rx",""],
+["Dec 31","05:42–06:44",1,"12:58–14:00",1,"Rx",""],
+["Jan 7","05:45–06:47",1,"13:01–14:04",1,"Rx",""],
+["Jan 14","05:49–06:51",1,"13:04–14:06",1,"Rx",""],
+["Jan 21","05:51–06:54",1,"13:06–14:08",0,"Rx","07:45 – Jan 22 15:45, covers Hr 8"],
+["Jan 28","05:54–06:56",1,"13:07–14:09",1,"Rx",""],
+["Feb 4","05:56–06:57",0,"13:08–14:10",0,"Rx","Feb 3 19:52 – Feb 5 11:28, covers Hr 1 & 8"],
+["Feb 11","05:57–06:59",1,"13:08–14:10",1,"Rx",""],
+["Feb 18","05:58–06:59",0,"13:08–14:09",0,"Rx","04:49 – Feb 19 02:31, covers Hr 1 & 8"],
+["Feb 25","05:58–06:59",0,"13:07–14:08",1,"Rx","06:58–09:24, covers Hr 1 (last minute only)"],
+["Mar 4","05:58–06:59",0,"13:05–14:07",0,"Rx","Mar 3 08:37 – Mar 4 18:31, covers Hr 1 & 8"],
+["Mar 11","05:58–06:58",1,"13:03–14:04",0,"Rx","12:06–23:16, covers Hr 8"],
+["Mar 18","05:57–06:57",0,"13:01–14:02",1,"Rx","05:52–10:40, covers Hr 1"],
+["Mar 25","05:56–06:57",1,"12:59–14:00",1,"Rx",""]
+];
+var list=document.getElementById("list"),only=document.getElementById("only");
+function mark(ok){return ok?'<span class="ok">✅</span>':'<span class="warn">⚠️</span>'}
+function draw(){
+  var h="";
+  D.forEach(function(r){
+    var both=r[2]&&r[4];
+    if(only.checked&&!both)return;
+    h+='<div class="row'+(both?' best':'')+'">'
+     +'<div class="cell date">'+r[0]+'</div>'
+     +'<div class="cell t" data-label="Morning (Hr 1)">'+r[1]+' '+mark(r[2])+'</div>'
+     +'<div class="cell t" data-label="Noon (Hr 8)">'+r[3]+' '+mark(r[4])+'</div>'
+     +'<div class="cell jup"><span class="tag'+(r[5]==="Rx"?' rx':'')+'">'+r[5]+'</span></div>'
+     +'<div class="cell voc'+(r[6]?' hit':'')+'">'+(r[6]||'None')+'</div>'
+     +'</div>';
+  });
+  list.innerHTML=h||'<p class="note">No Thursdays match.</p>';
+}
+only.addEventListener("change",draw);
+draw();
+</script>
+</body>
+</html>
